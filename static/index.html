@@ -2,29 +2,58 @@
 <html lang="ru">
 <head>
     <meta charset="UTF-8">
-    <title>Ындекс.Музыка</title>
+    <title>Ындикс.Музыка</title>
     <link rel="stylesheet" href="/style.css">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🎵</text></svg>">
 </head>
 <body>
-    <h1>Поиск музыки</h1>
+    <header class="app-header">
+        <h1>Ындикс.Музыка</h1>
+        <nav class="tabs">
+            <button class="tab-btn active" data-tab="search">Поиск</button>
+            <button class="tab-btn" data-tab="wave">Моя волна</button>
+            <button class="tab-btn" data-tab="profile">Профиль</button>
+        </nav>
+    </header>
 
-    <div id="profile" class="profile-card">
-        <h2>Мой профиль</h2>
-        <p><strong>ФИО:</strong> <span id="profile-full-name">Загрузка...</span></p>
-        <p><strong>Отображаемое имя:</strong> <span id="profile-display-name">—</span></p>
-        <p><strong>Email:</strong> <span id="profile-email">—</span></p>
-        <p><strong>Дата рождения:</strong> <span id="profile-birthday">—</span></p>
-        <p><strong>Регион:</strong> <span id="profile-region">—</span></p>
-        <p><strong>Аккаунт создан:</strong> <span id="profile-registered">—</span></p>
-    </div>
+    <main>
+        <!-- Вкладка ПОИСК -->
+        <section id="tab-search" class="tab-content active">
+            <div class="search-container">
+                <input type="text" id="searchInput" placeholder="Введите название песни или исполнителя...">
+                <button id="searchBtn">Искать</button>
+            </div>
+            <ul id="searchResults" class="results-list"></ul>
+        </section>
 
-    <input type="text" id="searchInput" placeholder="Введите название песни...">
-    <div class="search-container">
-        <input type="text" id="searchInput" placeholder="Введите название песни...">
-        <button id="searchBtn">Искать</button>
-        <button id="waveBtn">Моя волна</button>
-    </div>
-    <ul id="results"></ul>
+        <!-- Вкладка МОЯ ВОЛНА -->
+        <section id="tab-wave" class="tab-content">
+            <div class="wave-header">
+                <h2>Персональная волна</h2>
+                <button id="waveBtn" class="primary-btn">Включить волну</button>
+            </div>
+            <ul id="waveResults" class="results-list"></ul>
+        </section>
+
+        <!-- Вкладка ПРОФИЛЬ -->
+        <section id="tab-profile" class="tab-content">
+            <div class="profile-card">
+                <div class="profile-header">
+                    <img id="profile-avatar" src="" alt="Аватар" class="avatar" style="display: none;">
+                    <div class="profile-info">
+                        <h2 id="profile-full-name">Загрузка...</h2>
+                        <p id="profile-display-name" class="muted"></p>
+                    </div>
+                </div>
+                <div class="profile-details">
+                    <p><strong>Email:</strong> <span id="profile-email">—</span></p>
+                    <p><strong>Дата рождения:</strong> <span id="profile-birthday">—</span></p>
+                    <p><strong>Регион:</strong> <span id="profile-region">—</span></p>
+                    <p><strong>Аккаунт создан:</strong> <span id="profile-registered">—</span></p>
+                </div>
+            </div>
+        </section>
+    </main>
 
     <script src="/app.js"></script>
 </body>

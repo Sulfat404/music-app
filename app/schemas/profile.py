@@ -8,3 +8,4 @@ class ProfileDTO(BaseModel):
     birthday: str
     region: str
     registered_at: str
+    avatar_url: str | None = None

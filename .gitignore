@@ -1,0 +1,17 @@
+# Виртуальное окружение
+venv/
+.venv/
+env/
+
+# Секреты — НИКОГДА не коммитим
+.env
+.env.*
+!.env.example
+
+# Python-кеш
+__pycache__/
+*.py[cod]
+
+# Прочее
+.DS_Store
+*.log

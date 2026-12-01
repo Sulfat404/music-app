@@ -1,0 +1,28 @@
+@startuml C4
+!include https://raw.githubusercontent.com/plantuml-stdlib/C4-PlantUML/master/C4_Container.puml
+
+title Контейнерная диаграмма (C4 Level 2) — Yandex Music Web App
+
+Person(user, "Пользователь")
+
+System_Boundary(app, "Yandex Music Web App") {
+    Container(browser, "Браузер", "HTML/CSS/JavaScript", "SPA: профиль, поиск,\nвстроенные <audio> плееры")
+    Container(fastapi, "FastAPI сервер", "Python, FastAPI, uvicorn", "REST API + раздача статики\n(/api/search, /api/profile, /api/stream)")
+    Container(ymlib, "yandex_music", "Python-библиотека", "Обёртка над API,\nOAuth-токен")
+    ContainerDb(env, ".env", "Файл", "Хранит YANDEX_MUSIC_TOKEN")
+    ContainerDb(static, "static/", "Файлы", "index.html, style.css, app.js")
+}
+
+System_Ext(ymAPI, "Yandex Music API", "REST/JSON, HTTPS")
+System_Ext(ymCDN, "Yandex Music CDN", "HTTPS, аудио-потоки")
+
+Rel(user, browser, "Открывает http://127.0.0.1:8000")
+Rel(browser, fastapi, "HTTP/JSON", "/api/search, /api/profile, /api/stream")
+Rel(fastapi, static, "Отдаёт файлы")
+Rel(fastapi, env, "Читает токен при старте")
+Rel(fastapi, ymlib, "Вызывает методы")
+Rel(ymlib, ymAPI, "HTTPS + токен", "JSON")
+Rel(fastapi, ymCDN, "Стримит mp3 (requests.stream)")
+Rel(ymAPI, ymCDN, "Ссылки на файлы")
+
+@enduml

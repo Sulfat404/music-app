@@ -6,7 +6,7 @@ searchBtn.addEventListener('click', search);
 searchInput.addEventListener('keydown', e => {
     if (e.key === 'Enter') search();
 });
-
+ 
 async function search() {
     const query = searchInput.value.trim();
     if (!query) return;

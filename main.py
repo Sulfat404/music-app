@@ -2,7 +2,7 @@ from fastapi import FastAPI
 from fastapi.staticfiles import StaticFiles
 
 from app.config import STATIC_DIR
-from app.routers import search, profile, stream
+from app.routers import search, profile, stream, wave
 
 app = FastAPI(title="Yandex Music Web App")
 
@@ -10,6 +10,7 @@ app = FastAPI(title="Yandex Music Web App")
 app.include_router(search.router)
 app.include_router(profile.router)
 app.include_router(stream.router)
+app.include_router(wave.router)
 
 # Статика монтируется ПОСЛЕДНЕЙ — иначе она перехватит /api/*
 app.mount("/", StaticFiles(directory=str(STATIC_DIR), html=True), name="static")

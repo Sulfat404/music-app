@@ -1,6 +1,7 @@
 const searchInput = document.getElementById('searchInput');
 const searchBtn = document.getElementById('searchBtn');
 const resultsList = document.getElementById('results');
+let currentWaveBatchId = null; // Переменная для хранения batch_id текущей сессии
 
 searchBtn.addEventListener('click', search);
 searchInput.addEventListener('keydown', e => {
@@ -21,43 +22,7 @@ async function search() {
             throw new Error(data.detail || `Ошибка ${response.status}`);
         }
 
-        resultsList.innerHTML = '';
-        if (!data.tracks || data.tracks.length === 0) {
-            resultsList.innerHTML = '<li>Ничего не найдено</li>';
-            return;
-        }
-
-        data.tracks.forEach(track => {
-            const li = document.createElement('li');
-            li.dataset.trackId = String(track.id);
-
-            const row = document.createElement('div');
-            row.className = 'track-row';
-
-            const playBtn = document.createElement('button');
-            playBtn.textContent = '▶';
-            playBtn.className = 'play-btn';
-            playBtn.onclick = () => togglePlay(track.id, li, playBtn);
-
-            const trackInfo = document.createElement('div');
-            trackInfo.className = 'track-info';
-
-            const titleEl = document.createElement('span');
-            titleEl.className = 'track-title';
-            titleEl.textContent = track.title;
-
-            const artistEl = document.createElement('span');
-            artistEl.className = 'track-artist';
-            artistEl.textContent = track.artist;
-
-            trackInfo.appendChild(titleEl);
-            trackInfo.appendChild(artistEl);
-
-            row.appendChild(playBtn);
-            row.appendChild(trackInfo);
-            li.appendChild(row);
-            resultsList.appendChild(li);
-        });
+        renderTracks(data.tracks);   // ← вся отрисовка теперь тут
     } catch (e) {
         resultsList.innerHTML = `<li>Ошибка: ${e.message}</li>`;
     }
@@ -136,3 +101,69 @@ async function loadProfile() {
 }
 
 loadProfile();
+
+function renderTracks(tracks) {
+    resultsList.innerHTML = '';
+
+    if (!tracks || tracks.length === 0) {
+        resultsList.innerHTML = '<li>Ничего не найдено</li>';
+        return;
+    }
+
+    tracks.forEach(track => {
+        const li = document.createElement('li');
+        li.dataset.trackId = String(track.id);
+
+        const row = document.createElement('div');
+        row.className = 'track-row';
+
+        const playBtn = document.createElement('button');
+        playBtn.textContent = '▶';
+        playBtn.className = 'play-btn';
+        playBtn.onclick = () => togglePlay(track.id, li, playBtn);
+
+        const trackInfo = document.createElement('div');
+        trackInfo.className = 'track-info';
+
+        const titleEl = document.createElement('span');
+        titleEl.className = 'track-title';
+        titleEl.textContent = track.title;
+
+        const artistEl = document.createElement('span');
+        artistEl.className = 'track-artist';
+        artistEl.textContent = track.artist;
+
+        trackInfo.appendChild(titleEl);
+        trackInfo.appendChild(artistEl);
+
+        row.appendChild(playBtn);
+        row.appendChild(trackInfo);
+        li.appendChild(row);
+        resultsList.appendChild(li);
+    });
+}
+
+
+// Обработчик для кнопки "Моя волна"
+document.getElementById('waveBtn').addEventListener('click', loadWave);
+
+
+async function loadWave() {
+    resultsList.innerHTML = '<li>Загружаю волну...</li>';
+    try {
+        const response = await fetch('/api/wave/tracks');
+        const data = await response.json();
+        if (!response.ok) throw new Error(data.detail || 'Ошибка загрузки');
+
+        currentWaveBatchId = data.batch_id; // сохраняем для feedback
+        renderTracks(data.tracks); // используем общую функцию отрисовки
+    } catch (e) {
+        resultsList.innerHTML = `<li>Ошибка: ${e.message}</li>`;
+    }
+}
+
+// При клике на трек из волны отправляем feedback "trackStarted"
+function onWaveTrackStart(trackId) {
+    if (!currentWaveBatchId) return;
+    fetch('/api/wave/feedback?type_=trackStarted&track_id=' + encodeURIComponent(trackId) + '&batch_id=' + currentWaveBatchId, { method: 'POST' });
+}

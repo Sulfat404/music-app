@@ -91,7 +91,7 @@ h1 {
     border-color: var(--ym-text-primary);
 }
 
-#searchBtn {
+#searchBtn, #waveBtn {
     padding: 14px 28px;
     font-size: 16px;
     font-weight: 650;

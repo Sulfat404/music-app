@@ -9,17 +9,21 @@
 <body>
     <header class="app-header">
         <h1>Лизикс.Музыка</h1>
-        <nav class="tabs">
-            <button class="tab-btn" data-tab="likes">Мне нравится</button>
-            <button class="tab-btn" data-tab="wave">Моя волна</button>
-            <button class="tab-btn active" data-tab="search">Поиск</button>
-            <button class="tab-btn" data-tab="podcasts">Подкасты</button>
-            <button class="tab-btn" data-tab="profile">Профиль</button>
-        </nav>
+        <button class="profile-icon-btn" id="profileIconBtn" title="Профиль">
+            <img id="profile-icon-avatar" src="" alt="" style="display:none;">
+            <span id="profile-icon-placeholder">👤</span>
+        </button>
     </header>
 
+    <nav class="tabs">
+        <button class="tab-btn active" data-tab="search">Поиск</button>
+        <button class="tab-btn" data-tab="wave">Моя волна</button>
+        <button class="tab-btn" data-tab="podcasts">Подкасты</button>
+        <button class="tab-btn" data-tab="likes">Мне нравится</button>
+    </nav>
+
     <main>
-        <!-- Вкладка ПОИСК -->
+        <!-- ПОИСК -->
         <section id="tab-search" class="tab-content active">
             <div class="search-container">
                 <input type="text" id="searchInput" placeholder="Введите название песни или исполнителя...">
@@ -28,51 +32,55 @@
             <ul id="searchResults" class="results-list"></ul>
         </section>
 
-        <!-- Вкладка МОЯ ВОЛНА -->
+        <!-- МОЯ ВОЛНА -->
         <section id="tab-wave" class="tab-content">
-            <div class="wave-header">
+            <div class="section-header">
                 <h2>Персональная волна</h2>
                 <button id="waveBtn" class="primary-btn">Включить волну</button>
             </div>
             <ul id="waveResults" class="results-list"></ul>
         </section>
 
-        <!-- Вкладка ПРОФИЛЬ -->
-        <section id="tab-profile" class="tab-content">
-            <div class="profile-card">
-                <div class="profile-header">
-                    <img id="profile-avatar" src="" alt="Аватар" class="avatar" style="display: none;">
-                    <div class="profile-info">
-                        <h2 id="profile-full-name">Загрузка...</h2>
-                        <p id="profile-display-name" class="muted"></p>
-                    </div>
-                </div>
-                <div class="profile-details">
-                    <p><strong>Email:</strong> <span id="profile-email">—</span></p>
-                    <p><strong>Дата рождения:</strong> <span id="profile-birthday">—</span></p>
-                    <p><strong>Регион:</strong> <span id="profile-region">—</span></p>
-                    <p><strong>Аккаунт создан:</strong> <span id="profile-registered">—</span></p>
-                </div>
-            </div>
-        </section>
-        <!-- Вкладка ПОДКАСТЫ -->
+        <!-- ПОДКАСТЫ -->
         <section id="tab-podcasts" class="tab-content">
-            <div class="wave-header">
+            <div class="section-header">
                 <h2>Подкасты</h2>
                 <button id="podcastsBtn" class="primary-btn">Загрузить</button>
             </div>
             <ul id="podcastsResults" class="results-list"></ul>
         </section>
 
-        <!-- Вкладка МНЕ НРАВИТСЯ -->
+        <!-- МНЕ НРАВИТСЯ -->
         <section id="tab-likes" class="tab-content">
-            <div class="wave-header">
+            <div class="section-header">
                 <h2>Мне нравится</h2>
-                <button id="likesBtn" class="primary-btn">Загрузить</button>
+            </div>
+            <div class="search-container">
+                <input type="text" id="likesSearchInput" placeholder="Поиск среди лайкнутых треков...">
             </div>
             <ul id="likesResults" class="results-list"></ul>
         </section>
     </main>
+
+    <!-- Модалка профиля -->
+    <div id="profileModal" class="modal-overlay" style="display: none;">
+        <div class="modal-content">
+            <button class="modal-close" id="profileModalClose" aria-label="Закрыть">✕</button>
+            <div class="profile-header">
+                <img id="profile-avatar" src="" alt="Аватар" class="avatar" style="display: none;">
+                <div class="profile-info">
+                    <h2 id="profile-full-name">Загрузка...</h2>
+                    <p id="profile-display-name" class="muted"></p>
+                </div>
+            </div>
+            <div class="profile-details">
+                <p><strong>Email:</strong> <span id="profile-email">—</span></p>
+                <p><strong>Дата рождения:</strong> <span id="profile-birthday">—</span></p>
+                <p><strong>Регион:</strong> <span id="profile-region">—</span></p>
+                <p><strong>Аккаунт создан:</strong> <span id="profile-registered">—</span></p>
+            </div>
+        </div>
+    </div>
 
     <script src="/app.js"></script>
 </body>

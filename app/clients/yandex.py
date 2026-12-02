@@ -163,3 +163,11 @@ class YandexClient:
                 "cover_url": _format_cover(track.cover_uri) if getattr(track, "cover_uri", None) else None,
             })
         return tracks
+    def remove_liked_track(self, track_id: str) -> bool:
+        """Убирает трек из коллекции «Мне нравится»."""
+        try:
+            self._client.users_likes_tracks_remove(track_id)
+            return True
+        except Exception:
+            return False
+    

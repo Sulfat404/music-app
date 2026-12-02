@@ -27,11 +27,6 @@ body {
 .app-header { margin-bottom: 32px; }
 h1 { font-size: 42px; font-weight: 800; letter-spacing: -0.02em; margin-bottom: 16px; }
 
-.tabs {
-    display: flex;
-    gap: 8px;
-    border-bottom: 2px solid var(--ym-divider);
-}
 .tab-btn {
     background: none;
     border: none;
@@ -147,3 +142,109 @@ button { font-family: var(--ym-font-family); cursor: pointer; }
 .profile-info .muted { color: var(--ym-text-secondary); font-size: 16px; }
 .profile-details p { margin-bottom: 12px; font-size: 16px; color: var(--ym-text-secondary); }
 .profile-details strong { color: var(--ym-text-primary); font-weight: 650; }
+
+/* ---------- Хедер с иконкой профиля ---------- */
+.app-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 24px;
+}
+
+.profile-icon-btn {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    border: none;
+    background-color: var(--ym-surface-secondary);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    padding: 0;
+    overflow: hidden;
+    transition: transform 0.15s ease, opacity 0.15s ease;
+    flex-shrink: 0;
+}
+.profile-icon-btn:hover { transform: scale(1.05); }
+.profile-icon-btn img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* ---------- Секции (заголовок + кнопка) ---------- */
+.section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 24px;
+}
+.section-header h2 { font-size: 24px; font-weight: 800; }
+
+/* ---------- Кнопка удаления из лайков ---------- */
+.remove-btn {
+    background: none;
+    border: none;
+    color: var(--ym-text-secondary);
+    font-size: 18px;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    transition: background-color 0.15s ease, color 0.15s ease;
+}
+.remove-btn:hover {
+    background-color: #FFE5E5;
+    color: #E54A4A;
+}
+
+/* ---------- Модалка профиля ---------- */
+.modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.5);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    z-index: 1000;
+}
+
+.modal-content {
+    background: var(--ym-canvas);
+    border-radius: var(--ym-radius-card);
+    padding: 32px;
+    max-width: 480px;
+    width: 100%;
+    position: relative;
+    max-height: 90vh;
+    overflow-y: auto;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
+}
+
+.modal-close {
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    width: 32px;
+    height: 32px;
+    border: none;
+    background: var(--ym-surface-secondary);
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 14px;
+    color: var(--ym-text-secondary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.modal-close:hover { background: var(--ym-divider); }
+
+/* Внутри модалки .profile-card больше не нужна "карточка в карточке" */
+.modal-content .profile-header { margin-bottom: 24px; }

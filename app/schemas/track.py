@@ -8,3 +8,6 @@ class TrackDTO(BaseModel):
 
 class SearchResponse(BaseModel):
     tracks: list[TrackDTO]
+
+class LikedTracksResponse(BaseModel):
+    tracks: list[TrackDTO]

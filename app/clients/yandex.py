@@ -113,3 +113,53 @@ class YandexClient:
             return True
         except Exception:
             return False
+
+    def get_podcasts(self) -> list[dict]:
+        """Получает подкасты с лендинга и преобразует их в DTO."""
+        landing = self._client.podcasts()
+        if not landing or not landing.podcasts:
+            return []
+
+        # landing.podcasts — это список ID, получаем полную информацию
+        albums = self._client.albums(landing.podcasts)
+        podcasts = []
+        for album in albums:
+            podcasts.append({
+                "id": str(album.id),
+                "title": album.title or "Без названия",
+                "cover_url": _format_cover(album.cover_uri) if album.cover_uri else None,
+            })
+        return podcasts
+
+    def get_liked_tracks(self) -> list[dict]:
+        """Получает треки из коллекции «Мне нравится»."""
+        liked_shorts = self._client.users_likes_tracks()
+        if not liked_shorts:
+            return []
+
+        # Собираем id треков. У TrackShort поле называется track_id.
+        track_ids = []
+        for short in liked_shorts:
+            track_id = getattr(short, "track_id", None) or getattr(short, "id", None)
+            if track_id is not None:
+                track_ids.append(str(track_id))
+
+        if not track_ids:
+            return []
+
+        # Один запрос за полными треками (а не N запросов по одному)
+        full_tracks = self._client.tracks(track_ids)
+        if not full_tracks:
+            return []
+
+        tracks = []
+        for track in full_tracks:
+            if not track:
+                continue
+            tracks.append({
+                "id": str(track.id),
+                "title": track.title or "Без названия",
+                "artist": ", ".join(a.name for a in track.artists) if track.artists else "Unknown",
+                "cover_url": _format_cover(track.cover_uri) if getattr(track, "cover_uri", None) else None,
+            })
+        return tracks

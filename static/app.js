@@ -172,3 +172,66 @@ async function loadProfile() {
     }
 }
 loadProfile();
+
+// --- Подкасты ---
+const podcastsBtn = document.getElementById('podcastsBtn');
+const podcastsResults = document.getElementById('podcastsResults');
+
+podcastsBtn.addEventListener('click', async () => {
+    podcastsResults.innerHTML = '<li class="loading">Загружаю подкасты...</li>';
+    try {
+        const response = await fetch('/api/podcasts');
+        const data = await response.json();
+        if (!response.ok) throw new Error(data.detail || 'Ошибка загрузки');
+        
+        podcastsResults.innerHTML = '';
+        if (!data.podcasts || data.podcasts.length === 0) {
+            podcastsResults.innerHTML = '<li class="empty">Подкасты не найдены</li>';
+            return;
+        }
+        data.podcasts.forEach(podcast => {
+            const li = document.createElement('li');
+            li.className = 'track-item';
+            
+            // Обложка подкаста
+            const coverImg = document.createElement('img');
+            coverImg.className = 'track-cover';
+            coverImg.src = podcast.cover_url || 'data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" fill="%23f1f1f3"/><text x="50" y="55" font-size="40" text-anchor="middle" fill="%23747478">🎙</text></svg>';
+            coverImg.alt = 'Cover';
+
+            const info = document.createElement('div');
+            info.className = 'track-info';
+            const title = document.createElement('span');
+            title.className = 'track-title';
+            title.textContent = podcast.title;
+            info.appendChild(title);
+
+            const row = document.createElement('div');
+            row.className = 'track-row';
+            row.appendChild(coverImg);
+            row.appendChild(info);
+            
+            li.appendChild(row);
+            podcastsResults.appendChild(li);
+        });
+    } catch (e) {
+        podcastsResults.innerHTML = `<li class="error">Ошибка: ${e.message}</li>`;
+    }
+});
+
+// --- Мне нравится ---
+const likesBtn = document.getElementById('likesBtn');
+const likesResults = document.getElementById('likesResults');
+
+likesBtn.addEventListener('click', async () => {
+    likesResults.innerHTML = '<li class="loading">Загружаю лайки...</li>';
+    try {
+        const response = await fetch('/api/likes');
+        const data = await response.json();
+        if (!response.ok) throw new Error(data.detail || 'Ошибка загрузки');
+        // Переиспользуем общую функцию отрисовки треков
+        renderTracks(data.tracks, likesResults);
+    } catch (e) {
+        likesResults.innerHTML = `<li class="error">Ошибка: ${e.message}</li>`;
+    }
+});

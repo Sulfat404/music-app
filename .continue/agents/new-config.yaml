@@ -1,0 +1,13 @@
+name: Main Config
+version: 1.0.0
+schema: v1
+
+models:
+  - name: qwen3.5:9b
+    provider: ollama
+    model: qwen3.5:9b
+    roles:
+      - chat
+      - edit
+      - apply
+      - autocomplite

@@ -1,4 +1,4 @@
-# Yandex Music Web App
+# Music Web App
 
 Веб-приложение для поиска и прослушивания музыки через Yandex Music API.  
 Учебный проект: бэкенд на FastAPI, фронтенд на чистом HTML/CSS/JS, слоистая архитектура.
